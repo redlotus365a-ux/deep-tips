@@ -284,13 +284,23 @@ glow=!glow;
 // BUTTON CLICK EFFECT
 // ==========================
 
-
 const button = document.getElementById("join-btn");
 
-button.addEventListener("click", () => {
-    document.getElementById("btn-text").innerText = "OPENING TELEGRAM...";
-});
+button.addEventListener("click", function (e) {
 
+    e.preventDefault();
+
+    document.getElementById("btn-text").innerText = "OPENING TELEGRAM...";
+
+    // Meta Pixel Lead Event
+    fbq('track', 'Lead');
+
+    // Open Telegram after event is sent
+    setTimeout(() => {
+        window.open(VIP_CONFIG.telegramLink, "_blank");
+    }, 300);
+
+});
 
 
 
